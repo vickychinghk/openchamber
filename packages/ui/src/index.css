@@ -997,7 +997,11 @@ html:not(.dark) .chat-scroll {
   :root.mobile-pointer:not(.desktop-runtime) input[type="email"],
   :root.mobile-pointer:not(.desktop-runtime) input[type="password"],
   :root.mobile-pointer:not(.desktop-runtime) textarea {
-    font-size: 16px !important; /* Prevents iOS zoom */
+    font-size: max(16px, var(--text-ui-label)); /* Prevents iOS zoom */
+  }
+
+  :root.mobile-pointer:not(.desktop-runtime) textarea[data-chat-input="true"] {
+    font-size: max(16px, var(--text-markdown));
   }
 
   /* Prevent keyboard on non-input elements */
