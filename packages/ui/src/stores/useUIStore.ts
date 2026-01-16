@@ -44,6 +44,7 @@ interface UIStore {
   toolCallExpansion: 'collapsed' | 'activity' | 'detailed';
   fontSize: number;
   padding: number;
+  mobileScale: number;
   inputBarOffset: number;
 
   favoriteModels: Array<{ providerID: string; modelID: string }>;
@@ -85,6 +86,7 @@ interface UIStore {
   setToolCallExpansion: (value: 'collapsed' | 'activity' | 'detailed') => void;
   setFontSize: (size: number) => void;
   setPadding: (size: number) => void;
+  setMobileScale: (size: number) => void;
   setInputBarOffset: (offset: number) => void;
   setKeyboardOpen: (open: boolean) => void;
   applyTypography: () => void;
@@ -137,6 +139,7 @@ export const useUIStore = create<UIStore>()(
         toolCallExpansion: 'collapsed',
         fontSize: 100,
         padding: 100,
+        mobileScale: 100,
         inputBarOffset: 0,
         favoriteModels: [],
         recentModels: [],
@@ -214,6 +217,8 @@ export const useUIStore = create<UIStore>()(
 
         setIsMobile: (isMobile) => {
           set({ isMobile });
+          get().applyTypography();
+          get().applyPadding();
         },
 
         toggleCommandPalette: () => {
@@ -294,16 +299,23 @@ export const useUIStore = create<UIStore>()(
           get().applyPadding();
         },
 
+        setMobileScale: (size) => {
+          const clampedSize = Math.max(70, Math.min(110, size));
+          set({ mobileScale: clampedSize });
+          get().applyTypography();
+          get().applyPadding();
+        },
+
         applyTypography: () => {
-          const { fontSize } = get();
+          const { fontSize, isMobile, mobileScale } = get();
           const root = document.documentElement;
 
-          // 100 = default (1.0x), 50 = half size (0.5x), 200 = double (2.0x)
-          const scale = fontSize / 100;
+          const baseScale = fontSize / 100;
+          const mobileFactor = isMobile ? mobileScale / 100 : 1;
+          const scale = baseScale * mobileFactor;
 
           const entries = Object.entries(SEMANTIC_TYPOGRAPHY) as Array<[SemanticTypographyKey, string]>;
 
-          // Default must be SEMANTIC_TYPOGRAPHY (from CSS). Remove overrides.
           if (scale === 1) {
             for (const [key] of entries) {
               root.style.removeProperty(getTypographyVariable(key));
@@ -321,29 +333,32 @@ export const useUIStore = create<UIStore>()(
         },
 
         applyPadding: () => {
-          const { padding } = get();
+          const { padding, isMobile, mobileScale } = get();
           const root = document.documentElement;
 
-          const scale = padding / 100;
+          const baseScale = padding / 100;
+          const mobileFactor = isMobile ? mobileScale / 100 : 1;
 
-          if (scale === 1) {
-            root.style.removeProperty('--padding-scale');
+          if (baseScale === 1) {
             root.style.removeProperty('--line-height-tight');
             root.style.removeProperty('--line-height-normal');
             root.style.removeProperty('--line-height-relaxed');
             root.style.removeProperty('--line-height-loose');
+          }
+
+          const adjustedScale = Math.sqrt(baseScale) * mobileFactor;
+
+          if (adjustedScale === 1) {
+            root.style.removeProperty('--padding-scale');
+          } else {
+            root.style.setProperty('--padding-scale', adjustedScale.toString());
+          }
+
+          if (baseScale === 1) {
             return;
           }
 
-          // Apply padding as a percentage scale with non-linear scaling
-          // Use square root for more natural scaling at extremes
-          const adjustedScale = Math.sqrt(scale);
-
-          // Set the CSS custom property that all spacing tokens reference
-          root.style.setProperty('--padding-scale', adjustedScale.toString());
-
-          // Dampened line-height scaling at extremes
-          const lineHeightScale = 1 + (scale - 1) * 0.15;
+          const lineHeightScale = 1 + (baseScale - 1) * 0.15;
 
           root.style.setProperty('--line-height-tight', (1.25 * lineHeightScale).toFixed(3));
           root.style.setProperty('--line-height-normal', (1.5 * lineHeightScale).toFixed(3));
@@ -506,6 +521,7 @@ export const useUIStore = create<UIStore>()(
           toolCallExpansion: state.toolCallExpansion,
           fontSize: state.fontSize,
           padding: state.padding,
+          mobileScale: state.mobileScale,
           favoriteModels: state.favoriteModels,
           recentModels: state.recentModels,
           diffLayoutPreference: state.diffLayoutPreference,

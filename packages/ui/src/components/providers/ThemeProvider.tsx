@@ -6,13 +6,13 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const { theme, applyTheme, fontSize, applyTypography, padding, applyPadding } = useUIStore();
+  const { theme, applyTheme, fontSize, applyTypography, padding, applyPadding, isMobile, mobileScale } = useUIStore();
 
   React.useLayoutEffect(() => {
     applyTheme();
     applyTypography();
     applyPadding();
-  }, [theme, applyTheme, fontSize, applyTypography, padding, applyPadding]);
+  }, [theme, applyTheme, fontSize, applyTypography, padding, applyPadding, isMobile, mobileScale]);
 
   React.useEffect(() => {
 
