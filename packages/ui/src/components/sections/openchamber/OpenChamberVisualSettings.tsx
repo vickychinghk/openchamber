@@ -8,6 +8,7 @@ import { useMessageQueueStore } from '@/stores/messageQueueStore';
 import { cn, getModifierLabel } from '@/lib/utils';
 import { ButtonSmall } from '@/components/ui/button-small';
 import { NumberInput } from '@/components/ui/number-input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { isVSCodeRuntime } from '@/lib/desktop';
 import { useDeviceInfo } from '@/lib/device';
 
@@ -97,7 +98,21 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
     const {
         themeMode,
         setThemeMode,
+        availableThemes,
+        lightThemeId,
+        darkThemeId,
+        setLightThemePreference,
+        setDarkThemePreference,
     } = useThemeSystem();
+
+    const lightThemes = React.useMemo(
+        () => availableThemes.filter((theme) => theme.metadata.variant === 'light'),
+        [availableThemes],
+    );
+    const darkThemes = React.useMemo(
+        () => availableThemes.filter((theme) => theme.metadata.variant === 'dark'),
+        [availableThemes],
+    );
 
     const shouldShow = (setting: VisibleSetting): boolean => {
         if (!visibleSettings) return true;
@@ -125,6 +140,48 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
                                 {option.label}
                             </ButtonSmall>
                         ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="flex flex-col gap-1.5">
+                            <label className="typography-ui-label text-muted-foreground">Light theme</label>
+                            <Select value={lightThemeId} onValueChange={setLightThemePreference}>
+                                <SelectTrigger className="w-full typography-meta text-foreground">
+                                    <SelectValue placeholder="Select theme" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {lightThemes.map((theme) => (
+                                        <SelectItem
+                                            key={theme.metadata.id}
+                                            value={theme.metadata.id}
+                                            className="pr-2 [&>span:first-child]:hidden"
+                                        >
+                                            {theme.metadata.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                            <label className="typography-ui-label text-muted-foreground">Dark theme</label>
+                            <Select value={darkThemeId} onValueChange={setDarkThemePreference}>
+                                <SelectTrigger className="w-full typography-meta text-foreground">
+                                    <SelectValue placeholder="Select theme" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {darkThemes.map((theme) => (
+                                        <SelectItem
+                                            key={theme.metadata.id}
+                                            value={theme.metadata.id}
+                                            className="pr-2 [&>span:first-child]:hidden"
+                                        >
+                                            {theme.metadata.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
                     </div>
                 </div>
             )}
