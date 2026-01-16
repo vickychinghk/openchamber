@@ -14,6 +14,7 @@ import {
   getThemeById,
   flexokiLightTheme,
   flexokiDarkTheme,
+  commercialBlueLightTheme,
 } from '@/lib/theme/themes';
 import { ThemeSystemContext, type ThemeContextValue } from './theme-system-context';
 import type { VSCodeThemePayload } from '@/lib/theme/vscode/adapter';
@@ -25,7 +26,7 @@ type ThemePreferences = {
   darkThemeId: string;
 };
 
-const DEFAULT_LIGHT_ID = flexokiLightTheme.metadata.id;
+const DEFAULT_LIGHT_ID = commercialBlueLightTheme.metadata.id;
 const DEFAULT_DARK_ID = flexokiDarkTheme.metadata.id;
 
 const getSystemPreference = (): boolean => {
