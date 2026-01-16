@@ -539,11 +539,18 @@ export const Header: React.FC = () => {
     isDesktopApp ? 'bg-background' : 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80'
   );
 
+  const headerStyle = React.useMemo(() => {
+    if (isMobile) {
+      return { borderColor: 'var(--interactive-border)' } as React.CSSProperties;
+    }
+    return { borderColor: 'var(--interactive-border)', ['--padding-scale' as string]: '1' } as React.CSSProperties;
+  }, [isMobile]);
+
   return (
     <header
       ref={headerRef}
       className={headerClassName}
-      style={{ borderColor: 'var(--interactive-border)', ['--padding-scale' as string]: '1' } as React.CSSProperties}
+      style={headerStyle}
     >
       {isMobile ? renderMobile() : renderDesktop()}
     </header>

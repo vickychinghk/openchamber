@@ -87,6 +87,8 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
     const setFontSize = useUIStore(state => state.setFontSize);
     const padding = useUIStore(state => state.padding);
     const setPadding = useUIStore(state => state.setPadding);
+    const mobileScale = useUIStore(state => state.mobileScale);
+    const setMobileScale = useUIStore(state => state.setMobileScale);
     const inputBarOffset = useUIStore(state => state.inputBarOffset);
     const setInputBarOffset = useUIStore(state => state.setInputBarOffset);
     const diffLayoutPreference = useUIStore(state => state.diffLayoutPreference);
@@ -295,6 +297,44 @@ export const OpenChamberVisualSettings: React.FC<OpenChamberVisualSettingsProps>
                             >
                                 <RiRestartLine className="h-3.5 w-3.5" />
                             </ButtonSmall>
+                        </div>
+                    )}
+
+                    {isMobile && (
+                        <div className="space-y-4">
+                            <div className="space-y-1">
+                                <h3 className="typography-ui-header font-semibold text-foreground">
+                                    Mobile UI scale
+                                </h3>
+                            </div>
+                            <div className="flex items-center gap-2 w-full">
+                                <input
+                                    type="range"
+                                    min="70"
+                                    max="110"
+                                    step="5"
+                                    value={mobileScale}
+                                    onChange={(e) => setMobileScale(Number(e.target.value))}
+                                    className="flex-1 min-w-0 h-3 bg-muted rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-primary [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0"
+                                    aria-label="Mobile UI scale percentage"
+                                />
+
+                                <span className="typography-ui-label font-medium text-foreground tabular-nums rounded-md border border-border bg-background px-2 py-1.5 min-w-[3.75rem] text-center">
+                                    {mobileScale}%
+                                </span>
+
+                                <ButtonSmall
+                                    type="button"
+                                    variant="ghost"
+                                    onClick={() => setMobileScale(100)}
+                                    disabled={mobileScale === 100}
+                                    className="h-8 w-8 px-0 border border-border bg-background hover:bg-accent disabled:opacity-100 disabled:bg-background"
+                                    aria-label="Reset mobile scale"
+                                    title="Reset"
+                                >
+                                    <RiRestartLine className="h-3.5 w-3.5" />
+                                </ButtonSmall>
+                            </div>
                         </div>
                     )}
                 </div>
