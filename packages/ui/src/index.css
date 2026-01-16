@@ -970,31 +970,10 @@ html:not(.dark) .chat-scroll {
     --text-micro: 0.8125rem;
   }
 
-  /* Force override with higher specificity */
-  :root.mobile-pointer:not(.desktop-runtime) * {
-    --text-markdown: 1rem !important;
-    --text-code: 0.875rem !important;
-    --text-ui-header: 0.9375rem !important;
-    --text-ui-label: 0.875rem !important;
-    --text-meta: 0.875rem !important;
-    --text-micro: 0.8125rem !important;
-  }
-
-  /* Additional override for elements using typography classes */
-  :root.mobile-pointer:not(.desktop-runtime) .typography-markdown,
-  :root.mobile-pointer:not(.desktop-runtime) .typography-code,
-  :root.mobile-pointer:not(.desktop-runtime) .typography-ui-header,
-  :root.mobile-pointer:not(.desktop-runtime) .typography-ui-label,
-  :root.mobile-pointer:not(.desktop-runtime) .typography-meta,
-  :root.mobile-pointer:not(.desktop-runtime) .typography-micro {
-    font-size: unset !important;
-  }
-
   /* Fix font size for tool displays */
   :root.mobile-pointer:not(.desktop-runtime) [class*="tool"],
   :root.mobile-pointer:not(.desktop-runtime) [class*="code"] {
-    --text-code: 0.875rem !important;
-    font-size: var(--text-code) !important;
+    font-size: var(--text-code);
   }
 
   /* Improve touch targets for mobile */
@@ -1204,35 +1183,6 @@ html:not(.dark) .chat-scroll {
       --header-height: 4.5rem;
     }
 
-    /* Mobile typography improvements */
-    .typography-markdown {
-      font-size: 1rem !important;
-    }
-
-    .typography-code {
-      font-size: 0.875rem !important;
-    }
-
-    .typography-ui-header {
-      font-size: 0.9375rem !important;
-    }
-
-    .typography-ui-label {
-      font-size: 0.875rem !important;
-    }
-
-    .typography-meta {
-      font-size: 0.875rem !important;
-    }
-
-    .typography-micro {
-      font-size: 0.8125rem !important;
-    }
-
-    /* Fix font size for tool displays */
-    [class*="tool"], [class*="code"] {
-      font-size: 0.875rem !important;
-    }
   }
 
   /* Fallback for non-iOS standalone mode */
