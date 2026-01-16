@@ -208,7 +208,7 @@ const SortableProjectItem: React.FC<SortableProjectItemProps> = ({
                 className="flex-1 min-w-0 flex items-center gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm cursor-grab active:cursor-grabbing"
               >
                 <span className={cn(
-                  "typography-ui font-semibold truncate",
+                  "typography-ui-label font-semibold truncate",
                   isActiveProject ? "text-primary" : "text-foreground group-hover/project:text-foreground"
                 )}>
                   {projectLabel}
@@ -290,7 +290,7 @@ const ProjectDragOverlay: React.FC<ProjectDragOverlayProps> = ({
     >
       <div className="flex items-center gap-2">
         <span className={cn(
-          "typography-ui font-semibold truncate",
+          "typography-ui-label font-semibold truncate",
           isActiveProject ? "text-primary" : "text-foreground"
         )}>
           {projectLabel}
